@@ -107,13 +107,14 @@ class TestOperations:
         footer = html.split('<footer class="site-footer">', 1)[1]
         new_tab = re.findall(r'<a href="([^"]+)" target="_blank"', footer)
         assert sorted(new_tab) == [
+            "https://backgammon.dustincremascoli.com/",
             "https://dtiles.dustincremascoli.com/",
             "https://mahjong.dustincremascoli.com/",
             "https://poker.dustincremascoli.com/",
             "https://solitaire.dustincremascoli.com/",
             "https://sudoku.dustincremascoli.com/",
         ]
-        assert footer.count('target="_blank"') == 5
+        assert footer.count('target="_blank"') == 6
         assert '<a href="/docs" aria-current="page">' in footer
 
     def test_every_problem_type_uri_resolves(self, client):

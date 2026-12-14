@@ -363,7 +363,8 @@ def _register_meta_routes(app: Flask) -> None:
 # `/docs` is relative because it is this service. Every entry opens in the same
 # tab: /docs is a browsing page with nothing in memory to lose, so the estate
 # link policy (2026-10-13) gives it no new-tab links. The exception is the
-# games (2026-10-25, sudoku 2026-10-28, poker 2026-11-27; _NEW_TAB_KEYS), which
+# games (2026-10-25, sudoku 2026-10-28, poker 2026-11-27, backgammon 2026-12-14;
+# _NEW_TAB_KEYS), which
 # open a new tab on every site, with the
 # cue: a visible arrow and "(opens in a new tab)" in the aria-label.
 _SITES = [
@@ -381,11 +382,12 @@ _SITES = [
     ("solitaire", "Solitaire", "https://solitaire.dustincremascoli.com/"),
     ("sudoku", "Sudoku", "https://sudoku.dustincremascoli.com/"),
     ("poker", "Video Poker", "https://poker.dustincremascoli.com/"),
+    ("backgammon", "Backgammon", "https://backgammon.dustincremascoli.com/"),
 ]
 
 # Entries that open in a new tab. A set beside the list rather than a fourth
 # tuple field: check-footer-nav.sh reads each row's last two fields as label, href.
-_NEW_TAB_KEYS = {"mahjong", "dtiles", "solitaire", "sudoku", "poker"}
+_NEW_TAB_KEYS = {"mahjong", "dtiles", "solitaire", "sudoku", "poker", "backgammon"}
 
 _SITES_CURRENT = "api"
 
